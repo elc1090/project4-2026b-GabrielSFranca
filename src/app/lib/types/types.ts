@@ -183,6 +183,7 @@ export interface TmdbMovieDetails extends TmdbMovieSummary {
 }
 
 export interface TmdbTvDetails extends TmdbTvSummary {
+  created_by: TmdbTvCreator[];
   last_air_date: string;
   number_of_seasons: number;
   number_of_episodes: number;
@@ -197,6 +198,12 @@ export interface TmdbTvDetails extends TmdbTvSummary {
     posters: TmdbImage[];
     backdrops: TmdbImage[];
   };
+}
+
+export interface TmdbTvCreator {
+  id: number;
+  name: string;
+  profile_path: string | null;
 }
 
 

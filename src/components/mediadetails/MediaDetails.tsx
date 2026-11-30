@@ -5,69 +5,44 @@ import {
 } from "@/app/lib/services/tmdb";
 
 import type {
-  TmdbMovieDetails,
-  TmdbTvDetails,
+  TmdbCastMember,
+  TmdbGenre,
 } from "@/app/lib/types/types";
 
 import styles from "./MediaDetails.module.css";
 
-type Props =
-  | {
-      mediaType: "movie";
-      data: TmdbMovieDetails;
-    }
-  | {
-      mediaType: "tv";
-      data: TmdbTvDetails;
-    };
+type Props = {
+  mediaType: "movie" | "tv";
+  title: string;
+  originalTitle: string;
+  poster: string | null;
+  year: string;
+  duration: string | null;
+  rating: number;
+  voteCount: number;
+  overview: string;
+  director?: string | null;
+  creators?: string[];
+  genres: TmdbGenre[];
+  cast: TmdbCastMember[];
+};
 
-function formatRuntime(minutes: number | null | undefined) {
-  if (!minutes) return null;
-
-  const hours = Math.floor(minutes / 60);
-  const remaining = minutes % 60;
-
-  return hours > 0
-    ? `${hours}h ${remaining}min`
-    : `${minutes}min`;
-}
-
-export function MediaDetails(props: Props) {
-  const isMovie = props.mediaType === "movie";
-  const data = props.data;
-
-  const title =
-    props.mediaType === "movie"
-      ? props.data.title
-      : props.data.name;
-
-  const originalTitle =
-    props.mediaType === "movie"
-      ? props.data.original_title
-      : props.data.original_name;
-
-  const releaseDate =
-    props.mediaType === "movie"
-      ? props.data.release_date
-      : props.data.first_air_date;
-
-  const duration =
-    props.mediaType === "movie"
-      ? formatRuntime(props.data.runtime)
-      : formatRuntime(props.data.episode_run_time[0]);
-
-  const director = props.mediaType === "movie"
-    ? props.data.credits?.crew.find(
-        (person) => person.job === "Director"
-      )?.name
-    : null;
-
-  const poster = obterURLPoster(data.poster_path, "w500");
-//   const backdrop = obterURLBackdrop(data.backdrop_path);
-
-  const year = releaseDate?.slice(0, 4) || "Ano não informado";
-
-  const cast = data.credits?.cast.slice(0, 8) ?? [];
+export function MediaDetails({
+  mediaType,
+  title,
+  originalTitle,
+  poster,
+  year,
+  duration,
+  rating,
+  voteCount,
+  overview,
+  director,
+  creators = [],
+  genres,
+  cast,
+}: Props) {
+  const isMovie = mediaType === "movie";
 
   return (
     <main className={styles.page}>
@@ -109,7 +84,7 @@ export function MediaDetails(props: Props) {
 
           <h1>{title}</h1>
 
-          {originalTitle !== title && (
+          {originalTitle && originalTitle !== title && (
             <p className={styles.originalTitle}>
               {originalTitle}
             </p>
@@ -127,29 +102,33 @@ export function MediaDetails(props: Props) {
             {isMovie && director && (
               <span>Direção: {director}</span>
             )}
+
+            {!isMovie && creators.length > 0 && (
+              <span>Criada por: {creators.join(", ")}</span>
+            )}
           </div>
 
           <div className={styles.rating}>
             <span>★</span>
-            <strong>{data.vote_average.toFixed(1)}</strong>
+            <strong>{rating.toFixed(1)}</strong>
             <small>
-              / 10 · {data.vote_count.toLocaleString("pt-BR")} avaliações
+              / 10 · {voteCount.toLocaleString("pt-BR")} avaliações
             </small>
           </div>
 
           <section className={styles.section}>
             <h2>Sinopse</h2>
             <p>
-              {data.overview || "Sinopse não disponível."}
+              {overview || "Sinopse não disponível."}
             </p>
           </section>
 
-          {data.genres.length > 0 && (
+          {genres.length > 0 && (
             <section className={styles.section}>
               <h2>Gêneros</h2>
 
               <div className={styles.genres}>
-                {data.genres.map((genre) => (
+                {genres.map((genre) => (
                   <span key={genre.id}>
                     {genre.name}
                   </span>

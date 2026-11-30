@@ -1,7 +1,7 @@
 import {
   obterDetalhesFilme,
   TmdbApiError,
-} from "@/app/lib/services/tmdb";
+} from "@/app/lib/services/api";
 
 type Context = {
   params: Promise<{

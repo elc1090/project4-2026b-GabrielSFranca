@@ -1,11 +1,4 @@
-"use client"
-
-import { obterDetalhesFilme } from "@/app/lib/services/api";
-import { filmeObj } from "@/app/lib/services/tmdb"
-
 export function Movie(){
-
-    
     return(
         <section>
             <div>

@@ -14,6 +14,16 @@ export const IMAGEM_URL = "https://image.tmdb.org/t/p/";
 const IDIOMA_PADRAO = "pt-BR";
 const CACHE_REVALIDATE = 300;
 
+export class TmdbApiError extends Error {
+  constructor(
+    readonly status: number,
+    statusText: string
+  ) {
+    super(`Erro na TMDB: HTTP ${status} - ${statusText}`);
+    this.name = "TmdbApiError";
+  }
+}
+
 // Obtém o token privado da TMDB.
 function obterTokenAcessoAPI(): string {
   const token = process.env.TMDB_ACCESS_TOKEN;
@@ -53,9 +63,7 @@ async function requisicaoTMDB<T>(
   });
 
   if (!resposta.ok) {
-    throw new Error(
-      `Erro na TMDB: HTTP ${resposta.status} - ${resposta.statusText}`
-    );
+    throw new TmdbApiError(resposta.status, resposta.statusText);
   }
 
   return resposta.json() as Promise<T>;

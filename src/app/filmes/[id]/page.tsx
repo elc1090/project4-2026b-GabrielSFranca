@@ -2,9 +2,11 @@ import { notFound } from "next/navigation";
 
 import {
   obterDetalhesFilme,
+  TmdbApiError,
 } from "@/app/lib/services/api";
 
-import { MediaDetails } from "@/components/mediadetails/MediaDetails";
+import { filmeObj } from "@/app/lib/services/tmdb";
+import { MovieDetails } from "@/components/mediadetails/MovieDetails";
 
 type Props = {
   params: Promise<{
@@ -22,12 +24,19 @@ export default async function FilmeDetalhesPage({
     notFound();
   }
 
-  const filme = await obterDetalhesFilme(movieId);
+  let detalhes;
+
+  try {
+    detalhes = await obterDetalhesFilme(movieId);
+  } catch (error) {
+    if (error instanceof TmdbApiError && error.status === 404) {
+      notFound();
+    }
+
+    throw error;
+  }
 
   return (
-    <MediaDetails
-      mediaType="movie"
-      data={filme}
-    />
+    <MovieDetails filme={filmeObj(detalhes)} />
   );
 }

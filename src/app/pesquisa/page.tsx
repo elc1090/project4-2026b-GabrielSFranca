@@ -1,9 +1,7 @@
+import { Suspense } from "react";
+
 import { pesquisaCatalogo } from "@/app/lib/services/api";
-
-import { MediaCard } from "@/components/mediacard/MediaCard";
-import { SearchBar } from "@/components/searchbar/SearchBar";
-
-import {Card} from "@/components/card/Card"
+import { Card } from "@/components/card/Card";
 
 import styles from "./page.module.css";
 
@@ -13,74 +11,75 @@ type Props = {
   }>;
 };
 
-export default async function PesquisaPage({
-  searchParams,
-}: Props) {
+async function ResultadosPesquisa({ searchParams }: Props) {
   const { query } = await searchParams;
-
   const termo = query?.trim() ?? "";
 
   if (!termo) {
     return (
-      <main className={styles.container}>
-        <h1>Pesquisar</h1>
-        <SearchBar />
-        <p>Digite o nome de um filme ou série.</p>
-      </main>
+      <p className={styles.message}>
+        Digite um filme ou série na barra de pesquisa acima.
+      </p>
     );
   }
 
   const resultado = await pesquisaCatalogo(termo);
-
-  const hasResults =
-    resultado.filmes.length > 0 ||
-    resultado.series.length > 0;
+  const temResultados =
+    resultado.filmes.length > 0 || resultado.series.length > 0;
 
   return (
-    <main className={styles.container}>
-      <h1>Resultados da pesquisa</h1>
+    <section className={styles.results} aria-live="polite">
+      <h2>Resultados para &ldquo;{termo}&rdquo;</h2>
 
-      <SearchBar defaultValue={termo} />
-
-      <p className={styles.query}>
-        Resultados para: <strong>{termo}</strong>
-      </p>
-
-      {!hasResults && (
-        <p>Nenhum filme ou série encontrado.</p>
+      {!temResultados && (
+        <p className={styles.message}>Nenhum filme ou série encontrado.</p>
       )}
 
       {resultado.filmes.length > 0 && (
-        <section>
-          <h2>Filmes</h2>
-
+        <section className={styles.category}>
+          <h3>Filmes</h3>
           <div className={styles.grid}>
             {resultado.filmes.map((filme) => (
-              <Card
-                key={filme.id}
-                item={filme}
-                tipo="movie"
-              />
+              <Card key={filme.id} item={filme} tipo="movie" />
             ))}
           </div>
         </section>
       )}
 
       {resultado.series.length > 0 && (
-        <section>
-          <h2>Séries</h2>
-
+        <section className={styles.category}>
+          <h3>Séries</h3>
           <div className={styles.grid}>
             {resultado.series.map((serie) => (
-              <Card
-                key={serie.id}
-                item={serie}
-                tipo="tv"
-              />
+              <Card key={serie.id} item={serie} tipo="tv" />
             ))}
           </div>
         </section>
       )}
-    </main>
+    </section>
+  );
+}
+
+function ResultadosFallback() {
+  return (
+    <p className={styles.message} role="status" aria-live="polite">
+      Pesquisando no catálogo...
+    </p>
+  );
+}
+
+export default function PesquisaPage({ searchParams }: Props) {
+  return (
+    <div className={styles.container}>
+      <header className={styles.heading}>
+        <p className={styles.eyebrow}>PESQUISA NO CATÁLOGO</p>
+        <h1>Encontre filmes e séries</h1>
+        <p>Os resultados da sua pesquisa aparecem aqui.</p>
+      </header>
+
+      <Suspense fallback={<ResultadosFallback />}>
+        <ResultadosPesquisa searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 }
