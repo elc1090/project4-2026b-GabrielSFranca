@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import {
@@ -13,7 +14,7 @@ type Props = {
   }>;
 };
 
-export default async function SerieDetalhesPage({ params }: Props) {
+async function SerieDetalhesContent({ params }: Props) {
   const { id } = await params;
   const serieId = Number(id);
 
@@ -34,4 +35,12 @@ export default async function SerieDetalhesPage({ params }: Props) {
   }
 
   return <TvDetails serie={serieObj(detalhes)} />;
+}
+
+export default function SerieDetalhesPage({ params }: Props) {
+  return (
+    <Suspense fallback={<p>Carregando detalhes da série...</p>}>
+      <SerieDetalhesContent params={params} />
+    </Suspense>
+  );
 }

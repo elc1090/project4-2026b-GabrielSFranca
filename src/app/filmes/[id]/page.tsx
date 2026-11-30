@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 import {
@@ -14,9 +15,7 @@ type Props = {
   }>;
 };
 
-export default async function FilmeDetalhesPage({
-  params,
-}: Props) {
+async function FilmeDetalhesContent({ params }: Props) {
   const { id } = await params;
   const movieId = Number(id);
 
@@ -38,5 +37,13 @@ export default async function FilmeDetalhesPage({
 
   return (
     <MovieDetails filme={filmeObj(detalhes)} />
+  );
+}
+
+export default function FilmeDetalhesPage({ params }: Props) {
+  return (
+    <Suspense fallback={<p>Carregando detalhes do filme...</p>}>
+      <FilmeDetalhesContent params={params} />
+    </Suspense>
   );
 }

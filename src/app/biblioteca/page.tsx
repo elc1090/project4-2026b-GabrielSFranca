@@ -1,8 +1,9 @@
 import { auth } from "@/app/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
-export default async function BibliotecaPage() {
+async function BibliotecaContent() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -17,5 +18,20 @@ export default async function BibliotecaPage() {
 
       <p>Olá, {session.user.name}!</p>
     </main>
+  );
+}
+
+export default function BibliotecaPage() {
+  return (
+    <Suspense
+      fallback={
+        <main>
+          <h1>Minha biblioteca</h1>
+          <p>Carregando biblioteca...</p>
+        </main>
+      }
+    >
+      <BibliotecaContent />
+    </Suspense>
   );
 }
