@@ -1,0 +1,157 @@
+.header {
+  width: 100%;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.container {
+  position: relative;
+  width: min(100% - 40px, var(--largura-conteudo));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: absolute;
+  left: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.search {
+  width: min(100%, 700px);
+  margin: 0 auto;
+}
+
+.accountControls {
+  position: absolute;
+  right: 0;
+}
+
+.googleButton,
+.accountTrigger,
+.signOutButton {
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.googleButton {
+  border-color: var(--cor-destaque);
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+}
+
+.googleButton:hover:not(:disabled) {
+  background: var(--cor-destaque-hover);
+}
+
+.googleButton:disabled,
+.signOutButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.account {
+  position: relative;
+}
+
+.accountTrigger {
+  display: block;
+  list-style: none;
+}
+
+.accountTrigger::-webkit-details-marker {
+  display: none;
+}
+
+.accountMenu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background: var(--cor-fundo);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
+}
+
+.accountName {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.accountEmail,
+.accountStatus {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.accountStatus {
+  margin-top: 6px;
+}
+
+.signOutButton {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--cor-superficie-2);
+}
+
+.signIn {
+  position: relative;
+}
+
+.authError {
+  margin-top: 8px;
+  color: var(--cor-perigo);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1080px) {
+  .container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    min-height: 0;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .logo {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .accountControls {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+}
