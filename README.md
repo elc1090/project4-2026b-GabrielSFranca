@@ -8,7 +8,7 @@ O **FilmsBR** é um projeto desenvolvido para praticar a construção de uma apl
 
 ## 🔗 Acesso
 
-- **Aplicação publicada:** [abrir FilmsBR](https://project3-2026b-gabriel-s-franca-mig.vercel.app/)
+- **Aplicação publicada:** [Link](https://project4-2026b-gabriel-s-franca.vercel.app/)
 
 
 ## 👤 Desenvolvedor
