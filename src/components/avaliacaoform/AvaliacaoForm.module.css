@@ -1,0 +1,83 @@
+.container {
+  display: grid;
+  gap: 12px;
+}
+
+.form,
+.campo {
+  display: grid;
+  gap: 8px;
+}
+
+.form {
+  gap: 16px;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.btn,
+.deleteBtn {
+  justify-self: start;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled,
+.deleteBtn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.deleteForm {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.deleteBtn {
+  border-color: var(--cor-borda-forte);
+  background: var(--cor-fundo);
+  color: var(--cor-perigo);
+}
+
+.feedback,
+.error,
+.loginPrompt {
+  font-size: 0.9rem;
+}
+
+.error {
+  color: var(--cor-perigo);
+}
+
+.loginPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

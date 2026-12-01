@@ -2,10 +2,20 @@ import Image from "next/image";
 import { headers } from "next/headers";
 
 import { auth } from "@/app/lib/auth";
-import { getUserInteractionStatusByTmdbId } from "@/app/lib/data-access/library";
+import {
+  getUserInteractionStatusByTmdbId,
+} from "@/app/lib/data-access/library";
+import {
+  getMediaByTmdbId,
+} from "@/app/lib/data-access/media";
+import {
+  getUserReview,
+} from "@/app/lib/data-access/userReviews";
 import {
   obterURLPoster,
 } from "@/app/lib/services/tmdb";
+
+import { AvaliacaoForm } from "@/components/avaliacaoform/AvaliacaoForm";
 
 import type {
   TmdbCastMember,
@@ -61,6 +71,22 @@ export async function MediaDetails({
         mediaType
       )
     : { fav: false, assistido: false };
+  const savedMedia = session?.user
+    ? await getMediaByTmdbId(tmdbId, mediaType)
+    : null;
+  const storedReview =
+    session?.user && savedMedia
+      ? await getUserReview(session.user.id, savedMedia.id)
+      : null;
+  const initialReview =
+    storedReview?.nota != null
+      ? {
+          nota: storedReview.nota,
+          titulo: storedReview.titulo ?? "",
+          texto: storedReview.texto ?? "",
+          updatedAt: storedReview.updatedAt.toISOString(),
+        }
+      : null;
   const isMovie = mediaType === "movie";
 
   return (
@@ -142,6 +168,16 @@ export async function MediaDetails({
             initialWatched={interaction.assistido}
             initialFavorite={interaction.fav}
           />
+
+          <section className={styles.section}>
+            <h2>Sua avaliação</h2>
+            <AvaliacaoForm
+              tmdbId={tmdbId}
+              mediaType={mediaType}
+              authenticated={Boolean(session?.user)}
+              initialReview={initialReview}
+            />
+          </section>
 
           <section className={styles.section}>
             <h2>Sinopse</h2>
