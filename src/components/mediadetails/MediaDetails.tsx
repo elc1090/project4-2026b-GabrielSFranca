@@ -1,5 +1,8 @@
 import Image from "next/image";
+import { headers } from "next/headers";
 
+import { auth } from "@/app/lib/auth";
+import { getUserInteractionStatusByTmdbId } from "@/app/lib/data-access/library";
 import {
   obterURLPoster,
 } from "@/app/lib/services/tmdb";
@@ -8,6 +11,9 @@ import type {
   TmdbCastMember,
   TmdbGenre,
 } from "@/app/lib/types/types";
+
+
+import { WatchedButton } from "../watchedbutton/WatchedButton";
 
 import styles from "./MediaDetails.module.css";
 
@@ -25,9 +31,12 @@ type Props = {
   creators?: string[];
   genres: TmdbGenre[];
   cast: TmdbCastMember[];
+
+  tmdbId: number;
 };
 
-export function MediaDetails({
+export async function MediaDetails({
+  tmdbId,
   mediaType,
   title,
   originalTitle,
@@ -42,6 +51,16 @@ export function MediaDetails({
   genres,
   cast,
 }: Props) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  const interaction = session?.user
+    ? await getUserInteractionStatusByTmdbId(
+        session.user.id,
+        tmdbId,
+        mediaType
+      )
+    : { fav: false, assistido: false };
   const isMovie = mediaType === "movie";
 
   return (
@@ -115,6 +134,14 @@ export function MediaDetails({
               / 10 · {voteCount.toLocaleString("pt-BR")} avaliações
             </small>
           </div>
+
+          <WatchedButton
+            tmdbId={tmdbId}
+            mediaType={mediaType}
+            authenticated={Boolean(session?.user)}
+            initialWatched={interaction.assistido}
+            initialFavorite={interaction.fav}
+          />
 
           <section className={styles.section}>
             <h2>Sinopse</h2>

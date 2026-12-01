@@ -9,6 +9,7 @@ export function MovieDetails({ filme }: Props) {
   return (
     <MediaDetails
       mediaType="movie"
+      tmdbId={filme.id}
       title={filme.titulo}
       originalTitle={filme.tituloOriginal}
       poster={filme.poster}

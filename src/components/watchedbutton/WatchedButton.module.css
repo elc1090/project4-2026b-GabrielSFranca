@@ -1,0 +1,60 @@
+.container {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.container button {
+  padding: 11px 18px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  font-weight: 600;
+  transition: var(--transicao);
+}
+
+.defaultButton {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.defaultButton:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.watchedButton {
+  background: var(--cor-sucesso);
+  border-color: var(--cor-sucesso) !important;
+  color: white;
+}
+
+.favoriteButton {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque) !important;
+  color: white;
+}
+
+.container button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.container p {
+  flex-basis: 100%;
+  min-height: 24px;
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-p);
+}
+
+.loginPrompt {
+  margin-top: 24px;
+  font-size: var(--texto-p);
+}
+
+.loginPrompt a {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 600;
+}

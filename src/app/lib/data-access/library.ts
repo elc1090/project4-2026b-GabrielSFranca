@@ -173,3 +173,31 @@ export async function setFavoriteStatus(
     favorite
   );
 }
+
+// Consulta os estados de interação de um usuário pelo ID da TMDB.
+export async function getUserInteractionStatusByTmdbId(
+  userId: string,
+  tmdbId: number,
+  mediaType: "movie" | "tv"
+) {
+  const result = await db
+    .select({
+      fav: userReview.fav,
+      assistido: userReview.assistido,
+    })
+    .from(userReview)
+    .innerJoin(
+      media,
+      eq(userReview.mediaId, media.id)
+    )
+    .where(
+      and(
+        eq(userReview.idUsuario, userId),
+        eq(media.tmdbId, tmdbId),
+        eq(media.mediaType, mediaType)
+      )
+    )
+    .limit(1);
+
+  return result[0] ?? { fav: false, assistido: false };
+}

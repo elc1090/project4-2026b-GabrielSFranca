@@ -164,22 +164,3 @@ export const serieObj = (serie: TmdbTvDetails): SerieDetalhesView => {
     elenco: serie.credits?.cast.slice(0, 8) ?? [],
   };
 };
-
-
-
-// async function testPesquisaFilmes(query: string) {
-//   const response = await fetch(
-//     BASE_URL +
-//       new URLSearchParams({
-//         query,
-//         language: "pt-BR",
-//       }),
-//     {
-//       headers: {
-//         Authorization: `Bearer ${TOKEN}`,
-//         accept: "application/json",
-//       },
-//     },
-//   );
-//   return response;
-// }
