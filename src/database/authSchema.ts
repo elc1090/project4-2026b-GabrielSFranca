@@ -39,16 +39,6 @@ export const usuario = pgTable("usuario", {
   passwordHash: text("password_hash"),
 });
 
-// export const usuario = pgTable("usuario", {
-// 					id: uuid("id").default(sql`pg_catalog.gen_random_uuid()`).primaryKey(),
-// 					name: text('name').notNull(),
-//  email: text('email').notNull().unique(),
-//  emailVerified: boolean('email_verified').default(false).notNull(),
-//  image: text('image'),
-//  createdAt: timestamp('created_at').defaultNow().notNull(),
-//  updatedAt: timestamp('updated_at').defaultNow().$onUpdate(() => /* @__PURE__ */ new Date()).notNull()
-// 					});
-
 export const session = pgTable("session", {
 					id: uuid("id").default(sql`pg_catalog.gen_random_uuid()`).primaryKey(),
 					expiresAt: timestamp('expires_at').notNull(),

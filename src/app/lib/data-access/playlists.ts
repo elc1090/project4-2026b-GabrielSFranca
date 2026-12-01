@@ -23,19 +23,6 @@ function isPlaylistNameConflict(error: unknown) {
   );
 }
 
-// Valida e normaliza o nome da playlist.
-// function validatePlaylistName(name: string) {
-//   const normalizedName = name.trim();
-
-//   if (!normalizedName || normalizedName.length > 80) {
-//     throw new Error(
-//       "O nome da playlist deve ter entre 1 e 80 caracteres."
-//     );
-//   }
-
-//   return normalizedName;
-// }
-
 function validaNome(nome: string){
     const normalizado=nome.trim()
     if(!normalizado || normalizado.length > 80){

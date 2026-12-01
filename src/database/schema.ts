@@ -19,23 +19,6 @@ import {
 
 export const mediaTypeEnum=pgEnum('media_type', ['movie', 'tv'])
 
-// export const usuario=pgTable(
-//   'usuario', 
-//   {
-//   id: uuid("id").defaultRandom().primaryKey(),
-
-//   email: text('email').notNull().unique(),
-  
-//   passwordHash: text('password_hash').notNull(),
-  
-//   createdAt: timestamp("created_at", {
-//       withTimezone: true,
-//       mode: "date",
-//     })
-//       .defaultNow()
-//       .notNull(),
-// })
-
 export const media = pgTable(
   "media",
   {
