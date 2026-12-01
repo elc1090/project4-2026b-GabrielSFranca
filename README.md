@@ -1,6 +1,6 @@
 # 🎬 Projeto de desenvolvimento Web #04 | FilmsBR — Catálogo e biblioteca pessoal de filmes e séries
 
-![Animacao](animacao/animacao.gif)
+![Animacao](public/animacao-tela.gif)
 
 > Descubra filmes e séries, consulte informações detalhadas e organize suas preferências em uma aplicação web full-stack integrada à API do [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
