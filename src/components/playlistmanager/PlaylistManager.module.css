@@ -1,0 +1,149 @@
+.manager {
+  display: grid;
+  gap: 28px;
+  width: min(100% - 40px, 68rem);
+  margin: 28px auto 60px;
+}
+
+.createForm,
+.renameForm {
+  display: grid;
+  gap: 8px;
+}
+
+.createForm {
+  padding: 20px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+  background: var(--cor-superficie);
+}
+
+.createForm label,
+.renameForm label {
+  font-weight: 700;
+}
+
+.createControls,
+.renameControls {
+  display: flex;
+  gap: 10px;
+}
+
+.createControls input,
+.renameControls input {
+  min-width: 0;
+  min-height: 42px;
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+.createControls button,
+.renameControls button,
+.deleteForm button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.createControls button:disabled,
+.renameControls button:disabled,
+.deleteForm button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.playlists {
+  display: grid;
+  gap: 18px;
+}
+
+.playlist {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-g);
+  background: var(--cor-fundo);
+}
+
+.playlistHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.playlistHeader h2 {
+  overflow-wrap: anywhere;
+}
+
+.playlistHeader p,
+.emptyPlaylist,
+.emptyState {
+  color: var(--cor-texto-suave);
+}
+
+.deleteForm button {
+  border-color: var(--cor-perigo);
+  background: var(--cor-fundo);
+  color: var(--cor-perigo);
+}
+
+.items {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.items li span {
+  flex: none;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.success {
+  color: var(--cor-sucesso);
+  font-size: 0.9rem;
+}
+
+.error {
+  color: var(--cor-perigo);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .manager {
+    width: calc(100% - 28px);
+  }
+
+  .createControls,
+  .renameControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .createControls button,
+  .renameControls button {
+    align-self: flex-start;
+  }
+}

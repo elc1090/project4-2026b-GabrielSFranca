@@ -5,6 +5,24 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/database";
 import { media, playlists, playlistItems } from "@/database/schema";
 
+export class PlaylistNameConflictError extends Error {
+  constructor() {
+    super("Você já possui uma playlist com esse nome.");
+    this.name = "PlaylistNameConflictError";
+  }
+}
+
+function isPlaylistNameConflict(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "23505" &&
+    "constraint" in error &&
+    error.constraint === "pl_nome_unico"
+  );
+}
+
 // Valida e normaliza o nome da playlist.
 // function validatePlaylistName(name: string) {
 //   const normalizedName = name.trim();
@@ -45,7 +63,7 @@ export async function createPlaylist(
     .returning();
 
   if (!result[0]) {
-    throw new Error("Você já possui uma playlist com esse nome.");
+    throw new PlaylistNameConflictError();
   }
 
   return result[0];
@@ -109,21 +127,29 @@ export async function renamePlaylist(
 ) {
   const nome = validaNome(name);
 
-  const result = await db
-    .update(playlists)
-    .set({
-      nome,
-      updatedAt: new Date(),
-    })
-    .where(
-      and(
-        eq(playlists.id, playlistId),
-        eq(playlists.idUsuario, userId)
+  try {
+    const result = await db
+      .update(playlists)
+      .set({
+        nome,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(playlists.id, playlistId),
+          eq(playlists.idUsuario, userId)
+        )
       )
-    )
-    .returning();
+      .returning();
 
-  return result[0] ?? null;
+    return result[0] ?? null;
+  } catch (error) {
+    if (isPlaylistNameConflict(error)) {
+      throw new PlaylistNameConflictError();
+    }
+
+    throw error;
+  }
 }
 
 // Exclui uma playlist pertencente ao usuário.

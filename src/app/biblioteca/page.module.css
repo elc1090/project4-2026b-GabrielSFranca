@@ -1,0 +1,22 @@
+.page {
+  padding-top: 32px;
+}
+
+.heading {
+  width: min(100% - 40px, 68rem);
+  margin: 0 auto;
+}
+
+.heading p {
+  color: var(--cor-texto-suave);
+}
+
+.heading h1 {
+  margin: 4px 0 8px;
+}
+
+@media (max-width: 520px) {
+  .heading {
+    width: calc(100% - 28px);
+  }
+}
